@@ -1,6 +1,6 @@
 {
 	"name": "codesoup/artifact",
-	"description": "Small wrapper and workflow for custom post types so admin, REST, and cron use the same field shapes.",
+	"description": "A structured way to use custom post types: Entity wraps WP_Post, Repository wraps WP_Query.",
 	"type": "library",
 	"license": "MIT",
 	"homepage": "https://github.com/code-soup/artifact",
