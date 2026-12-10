@@ -1,0 +1,82 @@
+{
+	"name": "codesoup/artifact",
+	"description": "WordPress Artifact Kit: post-backed domain entities with JSON content, list snapshots, and metabox-schema admin integration.",
+	"type": "library",
+	"license": "MIT",
+	"homepage": "https://github.com/code-soup/artifact",
+	"support": {
+		"issues": "https://github.com/code-soup/artifact/issues",
+		"source": "https://github.com/code-soup/artifact"
+	},
+	"authors": [
+		{
+			"name": "Code Soup",
+			"email": "hi@codesoup.co",
+			"homepage": "https://www.codesoup.co"
+		}
+	],
+	"keywords": [
+		"wordpress",
+		"entity",
+		"repository",
+		"custom-post-type",
+		"json",
+		"metabox"
+	],
+	"require": {
+		"php": ">=8.1",
+		"codesoup/metabox-schema": "^1.3"
+	},
+	"suggest": {
+		"codesoup/options": "Global plugin settings tabs separate from artifact custom post types."
+	},
+	"repositories": [
+		{
+			"type": "vcs",
+			"url": "https://github.com/code-soup/metabox-schema.git"
+		}
+	],
+	"autoload": {
+		"psr-4": {
+			"CodeSoup\\Artifact\\": "src/"
+		}
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"CodeSoup\\Artifact\\Tests\\": "tests/"
+		}
+	},
+	"require-dev": {
+		"brain/monkey": "^2.6",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+		"php-parallel-lint/php-console-highlighter": "^1.0",
+		"php-parallel-lint/php-parallel-lint": "^1.3.1",
+		"phpcompatibility/phpcompatibility-wp": "^2.1",
+		"phpunit/phpunit": "^10.5",
+		"wp-coding-standards/wpcs": "^3.0"
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		},
+		"platform": {
+			"php": "8.1.0"
+		},
+		"sort-packages": true,
+		"optimize-autoloader": true
+	},
+	"scripts": {
+		"lint": "@php ./vendor/bin/parallel-lint . -e php --show-deprecated --exclude vendor --exclude .git",
+		"lint:phpcs": "vendor/bin/phpcs",
+		"lint:phpcbf": "vendor/bin/phpcbf",
+		"test": "phpunit"
+	},
+	"scripts-descriptions": {
+		"lint": "Lint PHP files against parse errors",
+		"lint:phpcs": "Analyze code against WordPress coding standards",
+		"lint:phpcbf": "Fix coding standards warnings/errors automatically",
+		"test": "Run PHPUnit test suite"
+	},
+	"minimum-stability": "dev",
+	"prefer-stable": true
+}
