@@ -1,6 +1,6 @@
 {
 	"name": "codesoup/artifact",
-	"description": "Store custom post type field data as JSON on the post, with fast admin lists and optional search-friendly meta.",
+	"description": "Small wrapper and workflow for custom post types so admin, REST, and cron use the same field shapes.",
 	"type": "library",
 	"license": "MIT",
 	"homepage": "https://github.com/code-soup/artifact",

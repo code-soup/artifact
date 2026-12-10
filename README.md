@@ -2,26 +2,29 @@
 
 Composer package `codesoup/artifact`.
 
-Artifact stores CPT data as JSON on the post, a short summary for list tables, and optional post meta for search and filters. Same save and load from admin, REST, or background jobs.
+Artifact is a small wrapper and workflow for working with custom post types in a consistent way. Instead of repeating field lists in the admin, REST, and cron code, you use the same shapes everywhere.
+
+## The three pieces
+
+**Entity** — wraps a `WP_Post`. Your post type's data and rules live here. Loading reads JSON from the post; saving writes it back.
+
+**Repository** — where you keep listing and persistence: find by ID, paged lists for admin screens, create/update/delete. Other code talks to the repository, not raw posts.
+
+**Admin** — where you wire the WordPress edit screen (optional). With Metabox Schema this connects your field schema to save and validation; without it you skip this class and use your own UI.
+
+## How fields are stored
+
+- **Post content** — all fields saved together as JSON. One place to load and save the full record.
+- **Post excerpt** — a smaller JSON copy of only what list tables need, so rows stay fast.
+- **Post meta** — you can mirror specific fields into meta when WordPress search or filters need them.
 
 ## With Metabox Schema (recommended)
 
-Add [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema). Put **your custom field definitions** in `metabox/schema.php` for that post type. Metabox Schema builds the edit screen and cleans and checks submitted values on save; Artifact stores the full record, the list summary, and any extra meta you need for search.
+Add [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema). Define fields in `metabox/schema.php` for that post type. Metabox Schema renders the edit screen and sanitizes and validates on save; Artifact handles storage on the post (content, excerpt, and searchable meta).
 
 ## Without Metabox Schema
 
-Install Artifact alone (`composer require codesoup/artifact`). Subclass the provided bases for save, load, and list behavior; build your own edit UI or REST save path and pass data through your record class.
-
-## What’s included
-
-- Extendable bases for your record type, for finding and saving posts, and optionally for the WordPress edit screen when Metabox Schema is installed.
-- Thin contracts for post-type labels and settings, plugin bootstrap context, and registering hooks — see **Reference** below if you need exact class names.
-
-## Where your data lives
-
-- The **full record** is stored with the post (one JSON document).
-- A **short summary** is stored for list screens so WordPress does not reload every field on each row.
-- **Optional copies** of selected values go into post meta when you need search or filters in WordPress.
+`composer require codesoup/artifact` is enough. Use Entity and Repository for JSON on the post, excerpt summaries, and optional meta. Build your own metabox or REST save and pass data through the entity.
 
 ## Example layout (host plugin)
 
@@ -32,7 +35,7 @@ acme-books/
 ├── includes/book/
 │   ├── Constants.php
 │   ├── Book.php
-│   ├── Book_Admin.php          # edit screen wiring; only with Metabox Schema
+│   ├── Book_Admin.php          # optional; Metabox Schema edit screen
 │   ├── Book_Repository.php
 │   └── metabox/schema.php      # field definitions for this post type
 └── providers/Book_Service_Provider.php
@@ -67,21 +70,6 @@ If Composer cannot resolve metabox-schema, add its VCS repository:
 
 Site-wide settings tabs belong in [codesoup/options](https://github.com/code-soup/options), not in artifact post JSON.
 
-## Agent skill
-
-[agentskills.io](https://agentskills.io) skill at `skills/wordpress-artifact/`:
-
-- `SKILL.md` — when to use Artifact with metabox-schema and options
-- `references/agent-wrap-recipe.md` — step-by-step CPT wiring
-- `references/minimal-plugin-example.md` — fictional book CPT stubs
-
-```bash
-skillshare install github.com/code-soup/artifact/skills/wordpress-artifact
-skillshare sync
-```
-
-Pair with `wordpress-oop-patterns` from [code-soup/mad-skills](https://github.com/code-soup/mad-skills).
-
 ## Development
 
 ```bash
@@ -93,10 +81,10 @@ composer test
 
 GitHub Actions runs the same checks on push and pull requests.
 
-## Reference
-
-PHP namespace `CodeSoup\Artifact`: `Abstract_Entity`, `Abstract_Entity_Repository`, `Abstract_Entity_Admin` (requires metabox-schema), `Contracts\Entity_Constants_Interface`, `Contracts\Hook_Registrar_Interface`, `Contracts\Plugin_Context_Interface`, `Support\Simple_Hook_Registrar`.
-
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Reference
+
+PHP namespace `CodeSoup\Artifact`: `Abstract_Entity`, `Abstract_Entity_Repository`, `Abstract_Entity_Admin` (requires metabox-schema), `Contracts\Entity_Constants_Interface`, `Contracts\Hook_Registrar_Interface`, `Contracts\Plugin_Context_Interface`, `Support\Simple_Hook_Registrar`.
