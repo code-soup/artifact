@@ -47,7 +47,7 @@ Each `includes/<post_type>/` folder uses the same filenames (`acme_book` shown):
 | File | Responsibility |
 |------|----------------|
 | [`Constants.php`](example/acme-books/includes/acme_book/Constants.php) | CPT slug, admin labels, and which field keys Artifact uses for list tables and search. |
-| [`Entity.php`](example/acme-books/includes/acme_book/Entity.php) | One saved item — read its fields from the post and enforce your rules on save. |
+| [`Entity.php`](example/acme-books/includes/acme_book/Entity.php) | Wraps the WordPress post: getters like `get_title()`, your custom fields as JSON, and validation when saving. |
 | [`Admin.php`](example/acme-books/includes/acme_book/Admin.php) | wp-admin-only behavior for this type: save handling, metabox wiring, notices. Metabox Schema supplies the field UI when you use it. |
 | [`Repository.php`](example/acme-books/includes/acme_book/Repository.php) | How the rest of the plugin finds, lists, saves, and deletes items. |
 | [`metabox/schema.php`](example/acme-books/includes/acme_book/metabox/schema.php) | Custom fields for this type's edit screen; Metabox Schema renders, sanitizes, and validates them on save. |
