@@ -4,22 +4,22 @@ Fictional WordPress plugin showing how **codesoup/artifact** can back three rela
 
 | Folder | Post type | Role |
 |--------|-----------|------|
-| `includes/acme_book/` | `acme_book` | Catalog titles (ISBN, publication status). |
-| `includes/acme_author/` | `acme_author` | People who write books (name, short bio). |
-| `includes/acme_review/` | `acme_review` | Reader reviews tied to a book via `book_post_id` in the schema. |
+| `includes/acme_book/` | `acme_book` | Books in the catalog — what you sell or list, including ISBN and publication status. |
+| `includes/acme_author/` | `acme_author` | Authors — who wrote the books, with a display name and short bio. |
+| `includes/acme_review/` | `acme_review` | Reader reviews — text and rating for one book, linked to that book in the schema. |
 
 Each `includes/<post_type>/` folder uses the same filenames (text domain everywhere is `acme-books`):
 
 | File | Responsibility |
 |------|----------------|
-| `Constants.php` | Post type slug, labels, which fields show on list screens, and which fields copy to meta for search and filters. |
-| `Entity.php` | The record for one post: load and save field data as JSON on the post, title and slug, plus rules that belong to your plugin logic. |
-| `Admin.php` | Hooks and filters for this post type in wp-admin (save flow, metaboxes, notices, tweaks). On the Metabox Schema path, the base class handles field UI and validation; you extend it and add any extra admin behavior. |
-| `Repository.php` | How the rest of the plugin talks to storage: load one, load paged lists, save, and delete — without hand-parsing posts everywhere. |
-| `metabox/schema.php` | Custom field definitions for the edit screen (Metabox Schema). |
+| `Constants.php` | Everything that defines this custom post type as a WordPress type — the internal name, admin labels, and the few settings Artifact needs so list screens and search know which data to use. |
+| `Entity.php` | Owns one item's data and rules when loading from a post and when saving back. |
+| `Admin.php` | Everything that only runs in wp-admin for this type — save handling, metabox wiring, notices, and any other screen tweaks. With Metabox Schema, the base class covers the field UI and validation; your subclass adds the rest. |
+| `Repository.php` | The single place for the plugin to find, list, save, or remove items — so other code does not parse posts by hand. |
+| `metabox/schema.php` | Where you declare the edit-screen fields (Metabox Schema). |
 
-`acme-books.php` loads the app.
+`acme-books.php` is the plugin entry point — it loads Composer and boots the service provider.
 
 | File | Responsibility |
 |------|----------------|
-| `providers/Acme_Books_Service_Provider.php` | Register custom post types on `init`, call each Admin to register hooks, and flush the hook registrar when you use one. |
+| `providers/Acme_Books_Service_Provider.php` | Wires the plugin together at startup — registers post types when WordPress initializes, connects each Admin, and runs the hook registrar when you use one. |
