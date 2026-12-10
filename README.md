@@ -2,11 +2,11 @@
 
 ## Concept
 
-**Entity** wraps `WP_Post`. Methods like `get_title()`, custom field data as JSON, your rules on save.
+**Entity** — WP_Post wrapper. Use get_title() and your field accessors. Reads and writes custom fields as JSON on the post.
 
-**Repository** wraps `WP_Query` for listing and loading posts for this type — load one post, paged lists, save, delete.
+**Repository** — WP_Query wrapper for this CPT. Load by ID, paginated lists, save, delete.
 
-**Admin** holds wp-admin hooks for the type (save, metaboxes, notices). Metabox Schema is optional for field UI.
+**Admin** — Optional edit-screen wiring. With Metabox Schema, hooks your metabox/schema.php into save and validation.
 
 All custom fields live in `post_content` as JSON. The excerpt holds compact JSON for list tables. Selected fields also go to `post_meta` when you need search or `meta_query`.
 
