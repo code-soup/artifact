@@ -1,34 +1,26 @@
 # Artifact
 
-Composer package `codesoup/artifact`.
+Composer package `codesoup/artifact` — a systematic workflow for custom post types in WordPress plugins.
 
-Conventions for custom post types: one entity per post, one repository for queries, optional admin for wp-admin.
+**Entity** wraps `WP_Post`. Methods like `get_title()`, custom field data as JSON, your rules on save.
 
-## The three pieces
+**Repository** wraps `WP_Query` for listing and loading posts for this type — load one post, paged lists, save, delete.
 
-**Entity** — `WP_Post` wrapper. Use `get_title()` and your field accessors. Reads and writes custom fields as JSON on the post.
+**Admin** holds wp-admin hooks for the type (save, metaboxes, notices). Metabox Schema is optional for field UI.
 
-**Repository** — `WP_Query` wrapper for this CPT. Load by ID, paginated lists, save, delete.
-
-**Admin** — Optional edit-screen wiring. With Metabox Schema, hooks your `metabox/schema.php` into save and validation.
-
-## How fields are stored
-
-- **Post content** — JSON for all custom fields on this post.
-- **Post excerpt** — JSON with only fields shown in list tables.
-- **Post meta** — Optional copies of specific keys for search or `meta_query`.
+All custom fields live in `post_content` as JSON. The excerpt holds compact JSON for list tables. Selected fields also go to `post_meta` when you need search or `meta_query`.
 
 ## With Metabox Schema (recommended)
 
-Add [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema). Put custom fields in `metabox/schema.php`. Metabox Schema renders the form and validates on save; Artifact persists JSON on the post (content, excerpt, meta).
+Add [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema). Put field definitions in `metabox/schema.php` per post type. Metabox Schema renders, sanitizes, and validates on the edit screen; Artifact writes the JSON to the post.
 
 ## Without Metabox Schema
 
-`composer require codesoup/artifact` is enough. Entity and Repository still handle JSON storage. Provide your own metabox or REST handler and pass values through the entity.
+`composer require codesoup/artifact` is enough. Entity and Repository still handle JSON storage. Wire your own metabox or REST handler and pass values through the entity.
 
 ## Example layout (host plugin)
 
-Fictional **Acme Books** plugin with three artifact post types: `acme_book`, `acme_author`, and `acme_review`. Runnable file tree: [`example/acme-books/`](example/acme-books/) ([`example/acme-books/README.md`](example/acme-books/README.md)). Snippet walkthrough: [`skills/wordpress-artifact/references/minimal-plugin-example.md`](skills/wordpress-artifact/references/minimal-plugin-example.md).
+Fictional **Acme Books** plugin with three artifact post types: `acme_book`, `acme_author`, and `acme_review`. Runnable tree: [`example/acme-books/`](example/acme-books/) ([`example/acme-books/README.md`](example/acme-books/README.md)). Walkthrough: [`skills/wordpress-artifact/references/minimal-plugin-example.md`](skills/wordpress-artifact/references/minimal-plugin-example.md).
 
 ```
 example/acme-books/
@@ -44,28 +36,21 @@ Plugin entry: [`example/acme-books/acme-books.php`](example/acme-books/acme-book
 
 Each `includes/<post_type>/` folder uses the same filenames (`acme_book` shown):
 
-| File | Responsibility |
+| File | What it does |
 |------|----------------|
-| [`Constants.php`](example/acme-books/includes/acme_book/Constants.php) | `register_post_type` arguments and Artifact settings: list columns, meta keys, searchable fields. |
-| [`Entity.php`](example/acme-books/includes/acme_book/Entity.php) | `WP_Post` wrapper: `get_title()`, custom fields as JSON, validation on save. |
-| [`Admin.php`](example/acme-books/includes/acme_book/Admin.php) | Edit screen for this CPT: saves, metabox registration, admin notices. Metabox Schema renders fields when present. |
-| [`Repository.php`](example/acme-books/includes/acme_book/Repository.php) | `WP_Query` wrapper: load one, paginated lists, save, delete. |
-| [`metabox/schema.php`](example/acme-books/includes/acme_book/metabox/schema.php) | Custom field definitions for the edit screen; Metabox Schema renders and validates on save. |
+| [`Constants.php`](example/acme-books/includes/acme_book/Constants.php) | Registers the post type and sets Artifact options (list columns, meta for search). |
+| [`Entity.php`](example/acme-books/includes/acme_book/Entity.php) | `WP_Post` wrapper — methods like `get_title()`, custom field data as JSON, your rules on save. |
+| [`Admin.php`](example/acme-books/includes/acme_book/Admin.php) | WordPress admin hooks for this CPT (save, metaboxes, notices). Metabox Schema optional for field UI. |
+| [`Repository.php`](example/acme-books/includes/acme_book/Repository.php) | `WP_Query` wrapper — load one post, paged lists, save, delete. |
+| [`metabox/schema.php`](example/acme-books/includes/acme_book/metabox/schema.php) | Custom fields for this post type on the edit screen; Metabox Schema renders, sanitizes, and validates. |
 
 Same filenames under [`includes/acme_author/`](example/acme-books/includes/acme_author/) and [`includes/acme_review/`](example/acme-books/includes/acme_review/).
 
-| File | Responsibility |
-|------|----------------|
-| [`providers/Acme_Books_Service_Provider.php`](example/acme-books/providers/Acme_Books_Service_Provider.php) | Plugin bootstrap: register CPTs on `init`, register Admin classes, run the hook registrar. |
+[`providers/Acme_Books_Service_Provider.php`](example/acme-books/providers/Acme_Books_Service_Provider.php) registers CPTs on `init` and registers Admin hooks.
 
 ### Hooks
 
-| Piece | Responsibility |
-|-------|----------------|
-| [Service provider register](example/acme-books/providers/Acme_Books_Service_Provider.php) | At load: hook registrar collects callbacks, then `register()` attaches them. |
-| [init/CPT registration](example/acme-books/providers/Acme_Books_Service_Provider.php) | Register each CPT on `init`. |
-| [Admin hook registration](example/acme-books/includes/acme_book/Admin.php) | Admin registers wp-admin hooks for its post type. |
-| [REST/cron via Repository](example/acme-books/includes/acme_book/Repository.php) | REST, WP-CLI, and cron use Repository for reads and writes. |
+At load, the service provider collects hook callbacks and attaches them on `register()` — see [service provider](example/acme-books/providers/Acme_Books_Service_Provider.php). Each CPT registers on `init`. Each Admin class registers wp-admin hooks for its post type — see [Admin](example/acme-books/includes/acme_book/Admin.php). REST, WP-CLI, and cron use [Repository](example/acme-books/includes/acme_book/Repository.php) for reads and writes.
 
 ## Install
 
