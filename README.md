@@ -8,7 +8,7 @@ Artifact is a small wrapper and workflow for working with custom post types in a
 
 **Entity** — wraps a `WP_Post`. Your post type's data and rules live here. Loading reads JSON from the post; saving writes it back.
 
-**Repository** — the single place to find, list, save, or remove items: by ID, paged lists for admin screens, create/update/delete. Other code talks to the repository, not raw posts.
+**Repository** — wrapper around `WP_Query` for this post type: load one post, run paged lists for admin screens, save and delete without hand-rolling queries everywhere.
 
 **Admin** — where you wire the WordPress edit screen (optional). With Metabox Schema this connects your field schema to save and validation; without it you skip this class and use your own UI.
 
@@ -49,7 +49,7 @@ Each `includes/<post_type>/` folder uses the same filenames (`acme_book` shown):
 | [`Constants.php`](example/acme-books/includes/acme_book/Constants.php) | CPT slug, admin labels, and which field keys Artifact uses for list tables and search. |
 | [`Entity.php`](example/acme-books/includes/acme_book/Entity.php) | Wraps the WordPress post: getters like `get_title()`, your custom fields as JSON, and validation when saving. |
 | [`Admin.php`](example/acme-books/includes/acme_book/Admin.php) | wp-admin-only behavior for this type: save handling, metabox wiring, notices. Metabox Schema supplies the field UI when you use it. |
-| [`Repository.php`](example/acme-books/includes/acme_book/Repository.php) | How the rest of the plugin finds, lists, saves, and deletes items. |
+| [`Repository.php`](example/acme-books/includes/acme_book/Repository.php) | Wrapper around `WP_Query` for this type: load one post, run paged lists, save and delete without hand-rolling queries everywhere. |
 | [`metabox/schema.php`](example/acme-books/includes/acme_book/metabox/schema.php) | Custom fields for this type's edit screen; Metabox Schema renders, sanitizes, and validates them on save. |
 
 Same filenames under [`includes/acme_author/`](example/acme-books/includes/acme_author/) and [`includes/acme_review/`](example/acme-books/includes/acme_review/).
