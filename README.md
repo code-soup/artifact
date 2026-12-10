@@ -44,7 +44,7 @@ Each `includes/<post_type>/` folder uses the same filenames:
 
 - **`Constants.php`** — post type slug, admin labels, which fields appear on list tables, which fields copy to meta for search
 - **`Entity.php`** — one record: load/save JSON on the post, title and slug, your own validation rules
-- **`Admin.php`** — optional edit-screen wiring with Metabox Schema
+- **`Admin.php`** — where you register hooks and filters for this post type (edit screen, save flow, admin notices). With Metabox Schema, the base class handles the metabox UI and validation; you extend it and add any extra admin behavior here.
 - **`Repository.php`** — get one post, get lists, save, delete
 - **`metabox/schema.php`** — field definitions for the edit screen (Metabox Schema path)
 
