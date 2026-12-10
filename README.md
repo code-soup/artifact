@@ -2,17 +2,28 @@
 
 **Package:** `codesoup/artifact`
 
-WordPress plugins often define a custom post type with many fields: metaboxes, validation, list-table columns, and REST or background jobs that need the same shape. Doing that with ad hoc `get_post`, repeated `json_decode`, and copy-pasted field lists in every layer gets brittle quickly.
+WordPress plugins often define a custom post type with many fields: metaboxes, validation, list-table columns, and REST or background jobs that need the same shape. Doing that with ad hoc get_post, repeated json_decode, and copy-pasted field lists in every layer gets brittle quickly.
 
-**Artifact** loads and saves a single JSON document on the post, keeps admin list tables responsive with a small excerpt summary instead of decoding the full document on every row, and can project selected fields into post meta when `WP_Query` or search need them. You extend abstract entity and repository classes so REST controllers and services never parse posts by hand.
+Artifact loads and saves a single JSON document on the post, keeps admin list tables responsive with a small excerpt summary instead of decoding the full document on every row, and can project selected fields into post meta when WP_Query or search need them. You extend abstract entity and repository classes so REST controllers and services never parse posts by hand.
 
-**Works great with:** [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema) — the recommended Code Soup path. One schema drives the edit UI; `Abstract_Entity_Admin` wires Renderer, Validator, and the WordPress save cycle for you.
+**Works great with:** [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema) — the recommended Code Soup path. One schema drives the edit UI; Abstract_Entity_Admin wires Renderer, Validator, and the WordPress save cycle for you.
 
-**Without metabox-schema:** `composer require codesoup/artifact` is enough. Use `Abstract_Entity` and `Abstract_Entity_Repository` for JSON persistence, list snapshots, and searchable meta; implement your own metaboxes or REST save path and write `post_content` / `post_excerpt` through the entity API (or `Repository::save()`).
+**Without metabox-schema:** composer require codesoup/artifact is enough. Use `Abstract_Entity` and `Abstract_Entity_Repository` for JSON persistence, list snapshots, and searchable meta; implement your own metaboxes or REST save path and write post_content / post_excerpt through the entity API (or `Repository::save()`).
 
-**Namespace:** `CodeSoup\Artifact`  
-**Requires PHP:** 8.1+  
-**Recommended:** [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema) for schema-driven admin when you want it.
+## Example layout (host plugin)
+
+Fictional **Acme Books** plugin (`acme_book` CPT); see `skills/wordpress-artifact/references/minimal-plugin-example.md` for class stubs.
+
+```
+acme-books/
+├── includes/book/
+│   ├── Constants.php
+│   ├── Book.php
+│   ├── Book_Admin.php          # omit when not using metabox-schema
+│   ├── Book_Repository.php
+│   └── metabox/schema.php      # metabox-schema path only
+└── providers/Book_Service_Provider.php
+```
 
 ## Install
 
