@@ -42,20 +42,26 @@ example/acme-books/
 
 Each `includes/<post_type>/` folder uses the same filenames:
 
-- **`Constants.php`** — post type slug, labels, which fields show on list screens, and which fields copy to meta for search and filters.
-- **`Entity.php`** — the record for one post: load and save field data as JSON on the post, title and slug, plus rules that belong to your plugin logic.
-- **`Admin.php`** — hooks and filters for this post type in wp-admin (save flow, metaboxes, notices, tweaks). On the Metabox Schema path, the base class handles field UI and validation; you extend it and add any extra admin behavior.
-- **`Repository.php`** — how the rest of the plugin talks to storage: load one, load paged lists, save, and delete — without hand-parsing posts everywhere.
-- **`metabox/schema.php`** — your custom field definitions for the edit screen (Metabox Schema).
+| File | Responsibility |
+|------|----------------|
+| `Constants.php` | Post type slug, labels, which fields show on list screens, and which fields copy to meta for search and filters. |
+| `Entity.php` | The record for one post: load and save field data as JSON on the post, title and slug, plus rules that belong to your plugin logic. |
+| `Admin.php` | Hooks and filters for this post type in wp-admin (save flow, metaboxes, notices, tweaks). On the Metabox Schema path, the base class handles field UI and validation; you extend it and add any extra admin behavior. |
+| `Repository.php` | How the rest of the plugin talks to storage: load one, load paged lists, save, and delete — without hand-parsing posts everywhere. |
+| `metabox/schema.php` | Custom field definitions for the edit screen (Metabox Schema). |
 
-**`Acme_Books_Service_Provider.php`** — plugin bootstrap: register custom post types on `init`, call each Admin to register hooks, and flush the hook registrar when you use one.
+| File | Responsibility |
+|------|----------------|
+| `providers/Acme_Books_Service_Provider.php` | Plugin bootstrap: register custom post types on `init`, call each Admin to register hooks, and flush the hook registrar when you use one. |
 
 ### Hooks
 
-- The service provider’s `register()` runs once during plugin setup.
-- On `init`, register each custom post type; each Admin registers its wp-admin hooks (Metabox Schema: shared UI and validation live in `Abstract_Entity_Admin`, your subclass adds the rest).
-- If you use a hook registrar, queue hooks while providers register, then run its `register()` after they have all finished (see the minimal example).
-- REST, WP-CLI, and cron can use `Repository` directly — no extra WordPress hooks on the entity.
+| Piece | Responsibility |
+|-------|----------------|
+| Service provider register | Runs once during plugin setup. If you use a hook registrar, queue hooks while providers register, then run its `register()` after they have all finished (see the minimal example). |
+| init/CPT registration | On `init`, register each custom post type. |
+| Admin hook registration | Each Admin registers its wp-admin hooks (Metabox Schema: shared UI and validation live in `Abstract_Entity_Admin`, your subclass adds the rest). |
+| REST/cron via Repository | REST, WP-CLI, and cron can use `Repository` directly — no extra WordPress hooks on the entity. |
 
 ## Install
 
