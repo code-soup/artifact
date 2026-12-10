@@ -2,15 +2,28 @@
 
 Composer package `codesoup/artifact`.
 
-Custom post types are a natural place to keep plugin content, but field handling tends to sprawl: different code paths re-read the post, duplicate field names, and slow down the “All posts” screen. Artifact stores your type’s data as one JSON blob on the post, writes a small per-row summary so list tables stay quick, and can copy selected values into post meta when you need filters or search. Use the same load/save model from the admin, REST, or background jobs.
+Custom post types are a natural place to keep plugin content, but field handling tends to sprawl: different code paths re-read the post, duplicate field names, and slow down the “All posts” screen. Artifact stores each record as one JSON document on the post, keeps admin list screens fast with a short summary per row, and can mirror chosen values into post meta when you need filters or search. The same load and save flow works in the admin, REST, and background jobs.
 
 ## With Metabox Schema (recommended)
 
-Add [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema). Put **your custom field definitions** in `metabox/schema.php` for that post type. Metabox Schema builds the edit screen and sanitizes and validates input on save; Artifact persists the document, list summaries, and any searchable meta you configure.
+Add [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema). Put **your custom field definitions** in `metabox/schema.php` for that post type. Metabox Schema builds the edit screen and cleans and checks submitted values on save; Artifact stores the full record, the list summary, and any extra meta you need for search.
+
+Metabox Schema validates fields on save; your plugin’s own business rules stay in your entity class.
 
 ## Without Metabox Schema
 
-Install Artifact alone (`composer require codesoup/artifact`). Extend the provided entity and repository bases for save, load, and list behavior; wire your own metabox, block editor fields, or REST endpoint and hand values to the entity API.
+Install Artifact alone (`composer require codesoup/artifact`). Subclass the provided bases for save, load, and list behavior; build your own edit UI or REST save path and pass data through your record class.
+
+## What’s included
+
+- Extendable bases for your record type, for finding and saving posts, and optionally for the WordPress edit screen when Metabox Schema is installed.
+- Thin contracts for post-type labels and settings, plugin bootstrap context, and registering hooks — see **Reference** below if you need exact class names.
+
+## Where your data lives
+
+- The **full record** is stored with the post (one JSON document).
+- A **short summary** is stored for list screens so WordPress does not reload every field on each row.
+- **Optional copies** of selected values go into post meta when you need search or filters in WordPress.
 
 ## Example layout (host plugin)
 
@@ -81,6 +94,10 @@ composer test
 ```
 
 GitHub Actions runs the same checks on push and pull requests.
+
+## Reference
+
+PHP namespace `CodeSoup\Artifact`: `Abstract_Entity`, `Abstract_Entity_Repository`, `Abstract_Entity_Admin` (requires metabox-schema), `Contracts\Entity_Constants_Interface`, `Contracts\Hook_Registrar_Interface`, `Contracts\Plugin_Context_Interface`, `Support\Simple_Hook_Registrar`.
 
 ## License
 
