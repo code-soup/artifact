@@ -8,4 +8,12 @@ Fictional WordPress plugin showing how **codesoup/artifact** can back three rela
 | `includes/acme_author/` | `acme_author` | People who write books (name, short bio). |
 | `includes/acme_review/` | `acme_review` | Reader reviews tied to a book via `book_post_id` in the schema. |
 
-Each folder uses the same filenames: `Constants.php`, `Entity.php`, `Admin.php`, `Repository.php`, and `metabox/schema.php`. Text domain everywhere is `acme-books`. Bootstrap sketch: `acme-books.php` and `providers/Acme_Books_Service_Provider.php`, which registers all three types on `init` and calls each `Admin::register_hooks()` for the Metabox Schema edit screen.
+Each `includes/<post_type>/` folder uses the same filenames (text domain everywhere is `acme-books`):
+
+- **`Constants.php`** — post type slug, admin labels, which fields appear on list tables, which fields copy to meta for search
+- **`Entity.php`** — one record: load/save JSON on the post, title and slug, your own validation rules
+- **`Admin.php`** — optional edit-screen wiring with Metabox Schema
+- **`Repository.php`** — get one post, get lists, save, delete
+- **`metabox/schema.php`** — field definitions for the edit screen (Metabox Schema path)
+
+Bootstrap sketch: `acme-books.php` and **`providers/Acme_Books_Service_Provider.php`** — on plugin setup: register post types and hook up each Admin class.

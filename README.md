@@ -42,13 +42,13 @@ example/acme-books/
 
 Each `includes/<post_type>/` folder uses the same filenames:
 
-- **`Constants.php`** — `POST_TYPE`, `searchable_meta_map()`, `list_snapshot_keys()`, `get_labels()`
-- **`Entity.php`** — entity class: `from_array()`, `set_data()`, `generate_title()`, `to_list_snapshot()`, `get_searchable_meta()`
-- **`Admin.php`** — optional admin wiring: `register_hooks()`, `get_metabox_schema()`, `build_entity_from_validated()`
-- **`Repository.php`** — `find_by_id()`, `find_for_list()`, `save()`, `remove()`
-- **`metabox/schema.php`** — field definitions (Metabox Schema)
+- **`Constants.php`** — post type slug, admin labels, which fields appear on list tables, which fields copy to meta for search
+- **`Entity.php`** — one record: load/save JSON on the post, title and slug, your own validation rules
+- **`Admin.php`** — optional edit-screen wiring with Metabox Schema
+- **`Repository.php`** — get one post, get lists, save, delete
+- **`metabox/schema.php`** — field definitions for the edit screen (Metabox Schema path)
 
-**`Acme_Books_Service_Provider.php`** — `register()` hooks `init` for all three CPTs and calls each `Admin::register_hooks()` (see below).
+**`Acme_Books_Service_Provider.php`** — on plugin setup: register post types and hook up each Admin class (see below).
 
 ### Hooks
 
