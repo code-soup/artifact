@@ -1,16 +1,16 @@
 ---
 name: wordpress-artifact
 description: |
-  Wire Code Soup artifact entities (JSON post_content, excerpt list snapshots, searchable meta) with metabox-schema admin forms and codesoup/options for global settings. Use when building or refactoring a WordPress plugin custom post type that needs schema-driven metaboxes, repository persistence, and clear separation from site-wide options tabs.
+  Wire Code Soup Artifact (structured CPT JSON, list summaries, searchable meta) with metabox-schema admin forms and codesoup/options for global settings. Use when building or refactoring a WordPress plugin custom post type that needs schema-driven metaboxes, repository persistence, and clear separation from site-wide options tabs.
 metadata:
   author: code-soup
   version: "1.0"
   repository: https://github.com/code-soup/artifact
 ---
 
-# WordPress Artifact Kit
+# Artifact
 
-Post-backed domain records for WordPress plugins: one JSON document per post, list-friendly excerpt snapshots, and optional meta projections for queries.
+Structured custom-post data for WordPress plugins: schema-driven admin (metabox-schema), one JSON document per post, light list summaries in the excerpt, optional searchable meta — with entity and repository bases so REST and background jobs do not parse posts by hand.
 
 ## When to use
 

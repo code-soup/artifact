@@ -1,6 +1,6 @@
 {
 	"name": "codesoup/artifact",
-	"description": "WordPress Artifact Kit: post-backed domain entities with JSON content, list snapshots, and metabox-schema admin integration.",
+	"description": "Structured custom-post data for WordPress plugins: Metabox Schema admin, JSON on the post, light list summaries, optional searchable meta.",
 	"type": "library",
 	"license": "MIT",
 	"homepage": "https://github.com/code-soup/artifact",

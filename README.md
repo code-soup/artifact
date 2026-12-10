@@ -1,6 +1,10 @@
-# codesoup/artifact
+# Artifact
 
-Composer library **WordPress Artifact Kit**: domain entities backed by `WP_Post`, with full JSON in `post_content`, compact list JSON in `post_excerpt`, and searchable meta projections.
+**Package:** `codesoup/artifact`
+
+WordPress plugins often define a custom post type with many fields: metaboxes, validation, list-table columns, and REST or background jobs that need the same shape. Doing that with ad hoc `get_post`, repeated `json_decode`, and copy-pasted field lists in every layer gets brittle quickly.
+
+**Artifact** is a Composer library for that workflow. One metabox schema drives the edit UI (via [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema)). Artifact loads and saves a single JSON document on the post, keeps admin list tables responsive with a small excerpt summary instead of decoding the full document on every row, and can project selected fields into post meta when `WP_Query` or search need them. You extend abstract entity, admin, and repository classes so REST controllers and services never parse posts by hand.
 
 **Namespace:** `CodeSoup\Artifact`  
 **Requires PHP:** 8.1+  
@@ -50,7 +54,7 @@ Schema validation runs in admin via `MetaboxSchema\Validator`; domain rules live
 
 The repository ships an [agentskills.io](https://agentskills.io) skill at `skills/wordpress-artifact/`:
 
-- `SKILL.md` — when to use artifact with metabox-schema and options.
+- `SKILL.md` — when to use Artifact with metabox-schema and options.
 - `references/agent-wrap-recipe.md` — numbered workflow for wiring a custom post type.
 - `references/minimal-plugin-example.md` — fictional **book** CPT with copy-paste class stubs.
 
