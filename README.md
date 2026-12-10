@@ -28,18 +28,26 @@ Add [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema). Defi
 
 ## Example layout (host plugin)
 
-Fictional **Acme Books** plugin (`acme_book` CPT). Stubs: `skills/wordpress-artifact/references/minimal-plugin-example.md`.
+Fictional **Acme Books** plugin (`acme_book` CPT). Full stubs: [`skills/wordpress-artifact/references/minimal-plugin-example.md`](skills/wordpress-artifact/references/minimal-plugin-example.md).
 
 ```
 acme-books/
 ├── includes/book/
-│   ├── Constants.php
-│   ├── Book.php
-│   ├── Book_Admin.php          # optional; Metabox Schema edit screen
-│   ├── Book_Repository.php
-│   └── metabox/schema.php      # field definitions for this post type
-└── providers/Book_Service_Provider.php
+│   ├── Constants.php           # POST_TYPE, searchable_meta_map(), list_snapshot_keys(), get_labels()
+│   ├── Book.php                # Entity: from_array(), set_data(), generate_title(), to_list_snapshot(), get_searchable_meta()
+│   ├── Book_Admin.php          # optional: register_hooks(), get_metabox_schema(), build_entity_from_validated()
+│   ├── Book_Repository.php     # find_by_id(), find_for_list(), save(), remove()
+│   └── metabox/schema.php      # field definitions (Metabox Schema path)
+└── providers/Book_Service_Provider.php   # register() wires hooks (see below)
 ```
+
+### Hooks
+
+- The plugin boots a service provider; `register()` runs once during plugin setup.
+- The provider hooks `init` to `register_post_type()` for the CPT.
+- With Metabox Schema, `Book_Admin::register_hooks()` wires the edit screen (metabox render, save, validation) — the shared logic lives in `Abstract_Entity_Admin`.
+- If you use a `Hook_Registrar_Interface`, queue hooks through it and call `$hooks->register()` after every provider has registered (see the minimal example).
+- REST, WP-CLI, and cron do not need extra WordPress hooks on the entity; inject `Book_Repository` and call `find_by_id()`, `find_for_list()`, `save()`, or `remove()` as needed.
 
 ## Install
 
