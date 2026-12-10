@@ -28,30 +28,32 @@ Add [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema). Defi
 
 ## Example layout (host plugin)
 
-Fictional **Acme Books** plugin (`acme_book` CPT). Full stubs: [`skills/wordpress-artifact/references/minimal-plugin-example.md`](skills/wordpress-artifact/references/minimal-plugin-example.md).
+Fictional **Acme Books** plugin with three artifact post types: `acme_book`, `acme_author`, and `acme_review`. Runnable file tree: [`example/acme-books/`](example/acme-books/) ([`example/acme-books/README.md`](example/acme-books/README.md)). Snippet walkthrough: [`skills/wordpress-artifact/references/minimal-plugin-example.md`](skills/wordpress-artifact/references/minimal-plugin-example.md).
 
 ```
-acme-books/
-├── includes/acme_book/
-│   ├── Constants.php
-│   ├── Entity.php
-│   ├── Admin.php
-│   ├── Repository.php
-│   └── metabox/schema.php
-└── providers/Book_Service_Provider.php
+example/acme-books/
+├── acme-books.php
+├── includes/
+│   ├── acme_book/    … book catalog
+│   ├── acme_author/  … authors
+│   └── acme_review/  … reviews (book_post_id in schema)
+└── providers/Acme_Books_Service_Provider.php
 ```
+
+Each `includes/<post_type>/` folder uses the same filenames:
 
 - **`Constants.php`** — `POST_TYPE`, `searchable_meta_map()`, `list_snapshot_keys()`, `get_labels()`
 - **`Entity.php`** — entity class: `from_array()`, `set_data()`, `generate_title()`, `to_list_snapshot()`, `get_searchable_meta()`
 - **`Admin.php`** — optional admin wiring: `register_hooks()`, `get_metabox_schema()`, `build_entity_from_validated()`
 - **`Repository.php`** — `find_by_id()`, `find_for_list()`, `save()`, `remove()`
 - **`metabox/schema.php`** — field definitions (Metabox Schema)
-- **`Book_Service_Provider.php`** — `register()` wires hooks (see below)
+
+**`Acme_Books_Service_Provider.php`** — `register()` hooks `init` for all three CPTs and calls each `Admin::register_hooks()` (see below).
 
 ### Hooks
 
 - The plugin boots a service provider; `register()` runs once during plugin setup.
-- The provider hooks `init` to `register_post_type()` for the CPT.
+- The provider hooks `init` to `register_post_type()` for each CPT.
 - With Metabox Schema, `Admin::register_hooks()` wires the edit screen (metabox render, save, validation) — the shared logic lives in `Abstract_Entity_Admin`.
 - If you use a `Hook_Registrar_Interface`, queue hooks through it and call `$hooks->register()` after every provider has registered (see the minimal example).
 - REST, WP-CLI, and cron do not need extra WordPress hooks on the entity; inject `Repository` and call `find_by_id()`, `find_for_list()`, `save()`, or `remove()` as needed.
