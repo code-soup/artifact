@@ -1,7 +1,7 @@
 ---
 name: wordpress-artifact
 description: |
-  A structured way to use custom post types: Entity wraps WP_Post, Repository wraps WP_Query. Use when adding or refactoring a CPT-heavy Code Soup plugin.
+  Artifact is a structured way to work with custom post types. A fixed system for post data: organized files and the same predictable behavior across every project that uses it. Use when adding or refactoring a CPT-heavy Code Soup plugin.
 metadata:
   author: code-soup
   version: "1.0"
@@ -10,7 +10,7 @@ metadata:
 
 # Artifact
 
-A structured way to use custom post types: Entity wraps `WP_Post`, Repository wraps `WP_Query` (`codesoup/artifact`).
+Artifact is a structured way to work with custom post types. A fixed system for post data: organized files and the same predictable behavior across every project that uses it.
 
 **Recommended:** `composer require codesoup/metabox-schema`, define fields in `metabox/schema.php`, extend `Abstract_Entity_Admin` so Renderer + Validator handle the edit screen and save-time field rules. **Solo:** artifact only; subclass entity/repository and supply your own save entry points (metabox, REST, etc.).
 

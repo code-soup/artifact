@@ -1,6 +1,6 @@
 # Artifact
 
-A structured way to use custom post types: Entity wraps `WP_Post`, Repository wraps `WP_Query`.
+Artifact is a structured way to work with custom post types. A fixed system for post data: organized files and the same predictable behavior across every project that uses it.
 
 ## Concept
 
