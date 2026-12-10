@@ -8,7 +8,7 @@ Artifact is a small wrapper and workflow for working with custom post types in a
 
 **Entity** — wraps a `WP_Post`. Your post type's data and rules live here. Loading reads JSON from the post; saving writes it back.
 
-**Repository** — where you keep listing and persistence: find by ID, paged lists for admin screens, create/update/delete. Other code talks to the repository, not raw posts.
+**Repository** — the single place to find, list, save, or remove items: by ID, paged lists for admin screens, create/update/delete. Other code talks to the repository, not raw posts.
 
 **Admin** — where you wire the WordPress edit screen (optional). With Metabox Schema this connects your field schema to save and validation; without it you skip this class and use your own UI.
 
