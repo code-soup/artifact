@@ -2,13 +2,11 @@
 
 Composer package `codesoup/artifact`.
 
-For a CPT, Artifact keeps your field data in one JSON blob on the post, a small summary for quick list tables, and optional post meta when you need search or filters. The same save and load path works from the admin, REST, or background jobs.
+Artifact stores CPT data as JSON on the post, a short summary for list tables, and optional post meta for search and filters. Same save and load from admin, REST, or background jobs.
 
 ## With Metabox Schema (recommended)
 
 Add [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema). Put **your custom field definitions** in `metabox/schema.php` for that post type. Metabox Schema builds the edit screen and cleans and checks submitted values on save; Artifact stores the full record, the list summary, and any extra meta you need for search.
-
-Metabox Schema validates fields on save; your plugin’s own business rules stay in your entity class.
 
 ## Without Metabox Schema
 
