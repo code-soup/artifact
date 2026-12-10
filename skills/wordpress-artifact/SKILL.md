@@ -12,13 +12,13 @@ metadata:
 
 Structured custom-post data for WordPress plugins: one JSON document per post, light list summaries, optional searchable meta — with entity and repository bases so REST and background jobs do not parse posts by hand.
 
-**Recommended:** add [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema) and extend `Abstract_Entity_Admin` for schema-driven edit screens. **Without it:** use entity + repository only and wire your own admin or REST save.
+**Recommended:** add [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema) and extend `Abstract_Entity_Admin` for schema-driven edit screens — rendering, field sanitization, and validation on save (MetaboxSchema Validator), not rendering alone. **Without it:** use entity + repository only and wire your own admin or REST save.
 
 ## When to use
 
 - Adding or refactoring a **custom post type** with many fields and a stable JSON document model.
 - You want **entity + repository** boundaries (see mad-skills `wordpress-oop-patterns`) instead of ad hoc `get_post` + `json_decode` in REST or processors.
-- **Typical Code Soup setup:** **metabox-schema** for admin forms; **Artifact** for persistence.
+- **Typical Code Soup setup:** **metabox-schema** for admin forms, field sanitization, and save-time validation; **Artifact** for persistence.
 - **Site-wide settings** (tabs, API keys, defaults) should stay in **codesoup/options**, not in artifact CPT JSON.
 
 ## Dependencies
@@ -63,6 +63,6 @@ For end-to-end stubs (fictional **book** CPT, `ExamplePlugin` / **Acme Books**),
 
 ## Best practices
 
-- **With metabox-schema:** keep **one** `metabox/schema.php` (or equivalent) as the single source of admin field definitions; pass the same array to Renderer and Validator.
+- **With metabox-schema:** keep **one** `metabox/schema.php` (or equivalent) as the custom fields definition schema for that post type; pass the same array to Renderer and Validator.
 - Use the **repository** in REST controllers and background processors; never duplicate persistence field mapping.
 - Register hooks through `Hook_Registrar_Interface` and call `register()` once during plugin bootstrap.

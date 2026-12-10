@@ -100,6 +100,8 @@ final class Book extends Abstract_Entity {
 
 ## metabox/schema.php
 
+Custom fields definition schema — single source of field definitions for this post type. On the recommended metabox-schema path, the same array feeds Renderer (edit screen) and Validator (save).
+
 ```php
 <?php
 declare( strict_types=1 );

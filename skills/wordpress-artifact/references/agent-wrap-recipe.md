@@ -45,7 +45,7 @@ Extend `Abstract_Entity`:
 
 ## 4. Single schema source (recommended metabox path)
 
-When using **codesoup/metabox-schema**, add `includes/book/metabox/schema.php` (or your entity path) returning the metabox-schema field array. Require that file from admin; do not duplicate field definitions elsewhere.
+When using **codesoup/metabox-schema**, add `includes/book/metabox/schema.php` (or your entity path) as the **custom fields definition schema** — the single source of field definitions for that post type. Return the metabox-schema field array from that file; require it from admin; do not duplicate field definitions elsewhere. Metabox Schema consumes this array on the recommended integration path (Renderer for the edit screen, Validator on save).
 
 ## 5. Concrete admin (recommended metabox path)
 
@@ -56,7 +56,7 @@ Requires **codesoup/metabox-schema**. Extend `Abstract_Entity_Admin`:
 - `build_entity_from_validated()` — `Book::from_array( $validated, [ 'post_id' => (int) ( $postarr['ID'] ?? 0 ) ] )`.
 - Call `register_hooks()` during admin bootstrap; call `$hooks->register()` globally.
 
-Rendering uses `MetaboxSchema\Renderer`; saves use `MetaboxSchema\Validator` (already wired in the abstract admin).
+Edit-screen rendering uses `MetaboxSchema\Renderer`; field sanitization and validation on save use `MetaboxSchema\Validator` (already wired in the abstract admin).
 
 ## 6. Repository
 
