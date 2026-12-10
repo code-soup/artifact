@@ -1,7 +1,7 @@
 ---
 name: wordpress-artifact
 description: |
-  Wire codesoup/artifact for custom post types: JSON document persistence, list-row summaries, optional meta projections. Prefer metabox-schema for edit UI + save-time field checks; entity/repository bases for load/save everywhere else. Use codesoup/options only for site-wide settings. Use when adding or refactoring a CPT-heavy plugin.
+  Artifact is a PHP library for WordPress plugin developers. It gives custom post types a consistent data layer: an Entity wraps WP_Post and a Repository wraps WP_Query. Every project is organized the same way. Use when adding or refactoring a CPT-heavy Code Soup plugin.
 metadata:
   author: code-soup
   version: "1.0"
@@ -10,7 +10,7 @@ metadata:
 
 # Artifact
 
-Composer library `codesoup/artifact`: one JSON document per CPT post, a compact excerpt for list tables, and optional meta keys for queries — exposed through `Abstract_Entity` and `Abstract_Entity_Repository` so controllers and jobs share one model.
+Artifact is a PHP library for WordPress plugin developers. It gives custom post types a consistent data layer: an Entity wraps `WP_Post` and a Repository wraps `WP_Query`. Every project is organized the same way.
 
 **Recommended:** `composer require codesoup/metabox-schema`, define fields in `metabox/schema.php`, extend `Abstract_Entity_Admin` so Renderer + Validator handle the edit screen and save-time field rules. **Solo:** artifact only; subclass entity/repository and supply your own save entry points (metabox, REST, etc.).
 

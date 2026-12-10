@@ -1,6 +1,6 @@
 {
 	"name": "codesoup/artifact",
-	"description": "Small wrapper and workflow for custom post types so admin, REST, and cron use the same field shapes.",
+	"description": "Artifact is a PHP library for WordPress plugin developers. It gives custom post types a consistent data layer: an Entity wraps WP_Post and a Repository wraps WP_Query. Every project is organized the same way.",
 	"type": "library",
 	"license": "MIT",
 	"homepage": "https://github.com/code-soup/artifact",
