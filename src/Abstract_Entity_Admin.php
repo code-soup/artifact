@@ -18,7 +18,10 @@ use CodeSoup\MetaboxSchema\Validator;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Metabox rendering, schema validation, and WordPress save-cycle integration.
+ * Optional Metabox Schema integration: metabox rendering, schema validation, and save-cycle hooks.
+ *
+ * Requires `codesoup/metabox-schema` when this class is used. Core persistence lives on
+ * {@see Abstract_Entity} and {@see Abstract_Entity_Repository}; skip this class if you wire your own admin save.
  */
 abstract class Abstract_Entity_Admin {
 

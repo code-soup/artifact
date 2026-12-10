@@ -1,7 +1,7 @@
 ---
 name: wordpress-artifact
 description: |
-  Wire Code Soup Artifact (structured CPT JSON, list summaries, searchable meta) with metabox-schema admin forms and codesoup/options for global settings. Use when building or refactoring a WordPress plugin custom post type that needs schema-driven metaboxes, repository persistence, and clear separation from site-wide options tabs.
+  Wire Code Soup Artifact (structured CPT JSON, list summaries, searchable meta). Recommended path pairs metabox-schema admin with entity/repository persistence; codesoup/options for global settings. Use when building or refactoring a WordPress plugin custom post type — with or without schema-driven metaboxes.
 metadata:
   author: code-soup
   version: "1.0"
@@ -10,19 +10,24 @@ metadata:
 
 # Artifact
 
-Structured custom-post data for WordPress plugins: schema-driven admin (metabox-schema), one JSON document per post, light list summaries in the excerpt, optional searchable meta — with entity and repository bases so REST and background jobs do not parse posts by hand.
+Structured custom-post data for WordPress plugins: one JSON document per post, light list summaries, optional searchable meta — with entity and repository bases so REST and background jobs do not parse posts by hand.
+
+**Recommended:** add [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema) and extend `Abstract_Entity_Admin` for schema-driven edit screens. **Without it:** use entity + repository only and wire your own admin or REST save.
 
 ## When to use
 
-- Adding or refactoring a **custom post type** whose fields are edited through **metabox-schema** (Renderer + Validator).
+- Adding or refactoring a **custom post type** with many fields and a stable JSON document model.
 - You want **entity + repository** boundaries (see mad-skills `wordpress-oop-patterns`) instead of ad hoc `get_post` + `json_decode` in REST or processors.
+- **Typical Code Soup setup:** **metabox-schema** for admin forms; **Artifact** for persistence.
 - **Site-wide settings** (tabs, API keys, defaults) should stay in **codesoup/options**, not in artifact CPT JSON.
 
 ## Dependencies
 
 ```bash
-composer require codesoup/artifact codesoup/metabox-schema
-# optional, for global settings only:
+composer require codesoup/artifact
+# recommended — schema-driven admin (Abstract_Entity_Admin):
+composer require codesoup/metabox-schema
+# optional — global settings only:
 composer require codesoup/options
 ```
 
@@ -31,7 +36,7 @@ composer require codesoup/options
 | Piece | Base class / interface |
 |-------|-------------------------|
 | Domain model | `CodeSoup\Artifact\Abstract_Entity` |
-| Admin save cycle | `CodeSoup\Artifact\Abstract_Entity_Admin` |
+| Admin save cycle | `CodeSoup\Artifact\Abstract_Entity_Admin` (requires metabox-schema) |
 | Persistence | `CodeSoup\Artifact\Abstract_Entity_Repository` |
 | Per-type config | `CodeSoup\Artifact\Contracts\Entity_Constants_Interface` |
 
@@ -49,7 +54,7 @@ For end-to-end stubs (fictional **book** CPT, `ExamplePlugin` / **Acme Books**),
 
 ## Validation split
 
-- **Form/schema** — `MetaboxSchema\Validator` inside `Abstract_Entity_Admin::validate_before_save()`.
+- **Form/schema** (metabox path) — `MetaboxSchema\Validator` inside `Abstract_Entity_Admin::validate_before_save()`.
 - **Domain** — concrete entity `validate_domain()` after `set_data()` (title/slug rules, cross-field logic).
 
 ## Related skills
@@ -58,6 +63,6 @@ For end-to-end stubs (fictional **book** CPT, `ExamplePlugin` / **Acme Books**),
 
 ## Best practices
 
-- Keep **one** `metabox/schema.php` (or equivalent) as the single source of admin field definitions; pass the same array to Renderer and Validator.
+- **With metabox-schema:** keep **one** `metabox/schema.php` (or equivalent) as the single source of admin field definitions; pass the same array to Renderer and Validator.
 - Use the **repository** in REST controllers and background processors; never duplicate persistence field mapping.
 - Register hooks through `Hook_Registrar_Interface` and call `register()` once during plugin bootstrap.

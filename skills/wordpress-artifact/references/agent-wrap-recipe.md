@@ -5,11 +5,20 @@ Use this checklist per custom post type in a host plugin (e.g. **Acme Books** / 
 ## 1. Composer packages
 
 ```bash
-composer require codesoup/artifact codesoup/metabox-schema
-composer require codesoup/options   # only when the plugin has global settings tabs
+composer require codesoup/artifact
+```
+
+**Recommended (typical Code Soup admin UI):**
+
+```bash
+composer require codesoup/metabox-schema
 ```
 
 Declare a VCS repository for metabox-schema if needed (see artifact README).
+
+**Optional:** `composer require codesoup/options` when the plugin has global settings tabs (not per-record CPT data).
+
+**Without metabox-schema:** stop before steps 4–5; use entity + repository from step 3 onward and implement your own save/UI that sets `post_content` / `post_excerpt` via the entity or `Repository::save()`.
 
 ## 2. Register CPT + constants class
 
@@ -34,13 +43,13 @@ Extend `Abstract_Entity`:
 - `get_searchable_meta()` — map document fields to meta keys from `searchable_meta_map()`.
 - `validate_domain()` — invariants not expressible in schema alone.
 
-## 4. Single schema source
+## 4. Single schema source (recommended metabox path)
 
-Add `includes/book/metabox/schema.php` (or your entity path) returning the metabox-schema field array. Require that file from admin; do not duplicate field definitions elsewhere.
+When using **codesoup/metabox-schema**, add `includes/book/metabox/schema.php` (or your entity path) returning the metabox-schema field array. Require that file from admin; do not duplicate field definitions elsewhere.
 
-## 5. Concrete admin
+## 5. Concrete admin (recommended metabox path)
 
-Extend `Abstract_Entity_Admin`:
+Requires **codesoup/metabox-schema**. Extend `Abstract_Entity_Admin`:
 
 - Inject `Hook_Registrar_Interface` + `Plugin_Context_Interface`.
 - `get_metabox_schema()` — return the schema array from step 4.

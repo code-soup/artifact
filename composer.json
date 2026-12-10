@@ -1,6 +1,6 @@
 {
 	"name": "codesoup/artifact",
-	"description": "Structured custom-post data for WordPress plugins: Metabox Schema admin, JSON on the post, light list summaries, optional searchable meta.",
+	"description": "Structured custom-post data for WordPress plugins: JSON on the post, light list summaries, optional searchable meta. Pairs with codesoup/metabox-schema for admin UI when you want it.",
 	"type": "library",
 	"license": "MIT",
 	"homepage": "https://github.com/code-soup/artifact",
@@ -24,10 +24,10 @@
 		"metabox"
 	],
 	"require": {
-		"php": ">=8.1",
-		"codesoup/metabox-schema": "^1.3"
+		"php": ">=8.1"
 	},
 	"suggest": {
+		"codesoup/metabox-schema": "Admin UI and schema validation for post edit screens (used by Abstract_Entity_Admin).",
 		"codesoup/options": "Global plugin settings tabs separate from artifact custom post types."
 	},
 	"repositories": [
@@ -47,6 +47,7 @@
 		}
 	},
 	"require-dev": {
+		"codesoup/metabox-schema": "^1.3",
 		"brain/monkey": "^2.6",
 		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
 		"php-parallel-lint/php-console-highlighter": "^1.0",

@@ -4,16 +4,28 @@
 
 WordPress plugins often define a custom post type with many fields: metaboxes, validation, list-table columns, and REST or background jobs that need the same shape. Doing that with ad hoc `get_post`, repeated `json_decode`, and copy-pasted field lists in every layer gets brittle quickly.
 
-**Artifact** is a Composer library for that workflow. One metabox schema drives the edit UI (via [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema)). Artifact loads and saves a single JSON document on the post, keeps admin list tables responsive with a small excerpt summary instead of decoding the full document on every row, and can project selected fields into post meta when `WP_Query` or search need them. You extend abstract entity, admin, and repository classes so REST controllers and services never parse posts by hand.
+**Artifact** loads and saves a single JSON document on the post, keeps admin list tables responsive with a small excerpt summary instead of decoding the full document on every row, and can project selected fields into post meta when `WP_Query` or search need them. You extend abstract entity and repository classes so REST controllers and services never parse posts by hand.
+
+**Works great with:** [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema) — the recommended Code Soup path. One schema drives the edit UI; `Abstract_Entity_Admin` wires Renderer, Validator, and the WordPress save cycle for you.
+
+**Without metabox-schema:** `composer require codesoup/artifact` is enough. Use `Abstract_Entity` and `Abstract_Entity_Repository` for JSON persistence, list snapshots, and searchable meta; implement your own metaboxes or REST save path and write `post_content` / `post_excerpt` through the entity API (or `Repository::save()`).
 
 **Namespace:** `CodeSoup\Artifact`  
 **Requires PHP:** 8.1+  
-**Depends on:** [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema) for admin form rendering and schema validation.
+**Recommended:** [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema) for schema-driven admin when you want it.
 
 ## Install
 
+Core library only:
+
 ```bash
 composer require codesoup/artifact
+```
+
+Recommended admin integration (typical Code Soup plugin):
+
+```bash
+composer require codesoup/artifact codesoup/metabox-schema
 ```
 
 Add the metabox-schema VCS repository if Composer cannot resolve it:
@@ -29,14 +41,14 @@ Add the metabox-schema VCS repository if Composer cannot resolve it:
 }
 ```
 
-Optional global settings (tabs, site-wide options) typically use [codesoup/options](https://github.com/code-soup/options); artifact CPTs stay separate from that package.
+Optional global settings (tabs, site-wide options) use [codesoup/options](https://github.com/code-soup/options); artifact CPTs stay separate from that package.
 
 ## Package surface
 
 | Type | Class / interface |
 |------|-------------------|
 | Entity | `Abstract_Entity` |
-| Admin | `Abstract_Entity_Admin` |
+| Admin | `Abstract_Entity_Admin` (needs `codesoup/metabox-schema`) |
 | Repository | `Abstract_Entity_Repository` |
 | Constants contract | `Entity_Constants_Interface` |
 | Hooks | `Hook_Registrar_Interface`, `Support\Simple_Hook_Registrar` |
@@ -48,7 +60,7 @@ Optional global settings (tabs, site-wide options) typically use [codesoup/optio
 - **`post_excerpt`** — JSON list snapshot from `to_list_snapshot()` (list tables, avoid decoding full content per row).
 - **`post_meta`** — scalars from `get_searchable_meta()` / `Entity_Constants_Interface::searchable_meta_map()` on save.
 
-Schema validation runs in admin via `MetaboxSchema\Validator`; domain rules live on the concrete entity (`validate_domain()`).
+When you use `Abstract_Entity_Admin` with metabox-schema, form validation runs via `MetaboxSchema\Validator`; domain rules always live on the concrete entity (`validate_domain()`).
 
 ## Agent skill
 
