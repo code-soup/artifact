@@ -2,7 +2,7 @@
 
 Composer package `codesoup/artifact`.
 
-Custom post types are a natural place to keep plugin content, but field handling tends to sprawl: different code paths re-read the post, duplicate field names, and slow down the “All posts” screen. Artifact stores each record as one JSON document on the post, keeps admin list screens fast with a short summary per row, and can mirror chosen values into post meta when you need filters or search. The same load and save flow works in the admin, REST, and background jobs.
+For a CPT, Artifact keeps your field data in one JSON blob on the post, a small summary for quick list tables, and optional post meta when you need search or filters. The same save and load path works from the admin, REST, or background jobs.
 
 ## With Metabox Schema (recommended)
 
