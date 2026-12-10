@@ -1,6 +1,6 @@
 # Artifact
 
-Composer package `codesoup/artifact` — a systematic workflow for custom post types in WordPress plugins.
+## Concept
 
 **Entity** wraps `WP_Post`. Methods like `get_title()`, custom field data as JSON, your rules on save.
 
