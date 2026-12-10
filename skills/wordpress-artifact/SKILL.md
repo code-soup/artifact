@@ -1,7 +1,7 @@
 ---
 name: wordpress-artifact
 description: |
-  Artifact is a structured way to work with custom post types. A fixed system for post data: organized files and the same predictable behavior across every project that uses it. Use when adding or refactoring a CPT-heavy Code Soup plugin.
+  Artifact is a PHP library for WordPress plugin developers. It gives custom post types a consistent data layer: an Entity wraps WP_Post and a Repository wraps WP_Query. Every project is organized the same way. Use when adding or refactoring a CPT-heavy Code Soup plugin.
 metadata:
   author: code-soup
   version: "1.0"
@@ -10,7 +10,7 @@ metadata:
 
 # Artifact
 
-Artifact is a structured way to work with custom post types. A fixed system for post data: organized files and the same predictable behavior across every project that uses it.
+Artifact is a PHP library for WordPress plugin developers. It gives custom post types a consistent data layer: an Entity wraps `WP_Post` and a Repository wraps `WP_Query`. Every project is organized the same way.
 
 **Recommended:** `composer require codesoup/metabox-schema`, define fields in `metabox/schema.php`, extend `Abstract_Entity_Admin` so Renderer + Validator handle the edit screen and save-time field rules. **Solo:** artifact only; subclass entity/repository and supply your own save entry points (metabox, REST, etc.).
 
