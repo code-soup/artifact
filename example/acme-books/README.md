@@ -10,10 +10,10 @@ Fictional WordPress plugin showing how **codesoup/artifact** can back three rela
 
 Each `includes/<post_type>/` folder uses the same filenames (text domain everywhere is `acme-books`):
 
-- **`Constants.php`** — post type slug, admin labels, which fields appear on list tables, which fields copy to meta for search
-- **`Entity.php`** — one record: load/save JSON on the post, title and slug, your own validation rules
-- **`Admin.php`** — where you register hooks and filters for this post type (edit screen, save flow, admin notices). With Metabox Schema, the base class handles the metabox UI and validation; you extend it and add any extra admin behavior here.
-- **`Repository.php`** — get one post, get lists, save, delete
-- **`metabox/schema.php`** — field definitions for the edit screen (Metabox Schema path)
+- **`Constants.php`** — post type slug, labels, which fields show on list screens, and which fields copy to meta for search and filters.
+- **`Entity.php`** — the record for one post: load and save field data as JSON on the post, title and slug, plus rules that belong to your plugin logic.
+- **`Admin.php`** — hooks and filters for this post type in wp-admin (save flow, metaboxes, notices, tweaks). On the Metabox Schema path, the base class handles field UI and validation; you extend it and add any extra admin behavior.
+- **`Repository.php`** — how the rest of the plugin talks to storage: load one, load paged lists, save, and delete — without hand-parsing posts everywhere.
+- **`metabox/schema.php`** — your custom field definitions for the edit screen (Metabox Schema).
 
-Bootstrap sketch: `acme-books.php` and **`providers/Acme_Books_Service_Provider.php`** — on plugin setup: register post types and hook up each Admin class.
+Bootstrap sketch: `acme-books.php` loads the app; **`providers/Acme_Books_Service_Provider.php`** registers custom post types on `init`, calls each Admin to register hooks, and flushes the hook registrar when you use one.
