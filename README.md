@@ -1,5 +1,7 @@
 # Artifact
 
+A small kit to model plugin data as WP_Post records without stuffing business logic into templates or REST callbacks.
+
 A structured way to use custom post types: Entity wraps `WP_Post`, Repository wraps `WP_Query`.
 
 ## Concept
