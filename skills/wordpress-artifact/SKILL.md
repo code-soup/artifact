@@ -1,7 +1,7 @@
 ---
 name: wordpress-artifact
 description: |
-  Wire Code Soup Artifact (structured CPT JSON, list summaries, searchable meta). Recommended path pairs metabox-schema admin with entity/repository persistence; codesoup/options for global settings. Use when building or refactoring a WordPress plugin custom post type — with or without schema-driven metaboxes.
+  Wire codesoup/artifact for custom post types: JSON document persistence, list-row summaries, optional meta projections. Prefer metabox-schema for edit UI + save-time field checks; entity/repository bases for load/save everywhere else. Use codesoup/options only for site-wide settings. Use when adding or refactoring a CPT-heavy plugin.
 metadata:
   author: code-soup
   version: "1.0"
@@ -10,9 +10,9 @@ metadata:
 
 # Artifact
 
-Structured custom-post data for WordPress plugins: one JSON document per post, light list summaries, optional searchable meta — with entity and repository bases so REST and background jobs do not parse posts by hand.
+Composer library `codesoup/artifact`: one JSON document per CPT post, a compact excerpt for list tables, and optional meta keys for queries — exposed through `Abstract_Entity` and `Abstract_Entity_Repository` so controllers and jobs share one model.
 
-**Recommended:** add [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema) and extend `Abstract_Entity_Admin` for schema-driven edit screens — rendering, field sanitization, and validation on save (MetaboxSchema Validator), not rendering alone. **Without it:** use entity + repository only and wire your own admin or REST save.
+**Recommended:** `composer require codesoup/metabox-schema`, define fields in `metabox/schema.php`, extend `Abstract_Entity_Admin` so Renderer + Validator handle the edit screen and save-time field rules. **Solo:** artifact only; subclass entity/repository and supply your own save entry points (metabox, REST, etc.).
 
 ## When to use
 

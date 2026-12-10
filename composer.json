@@ -1,6 +1,6 @@
 {
 	"name": "codesoup/artifact",
-	"description": "Structured custom-post data for WordPress plugins: JSON on the post, light list summaries, optional searchable meta. Pairs with codesoup/metabox-schema for admin UI when you want it.",
+	"description": "Store custom post type field data as JSON on the post, with fast admin lists and optional search-friendly meta.",
 	"type": "library",
 	"license": "MIT",
 	"homepage": "https://github.com/code-soup/artifact",

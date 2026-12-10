@@ -1,45 +1,47 @@
 # Artifact
 
-**Package:** `codesoup/artifact`
+Composer package `codesoup/artifact`.
 
-WordPress plugins often define a custom post type with many fields: metaboxes, validation, list-table columns, and REST or background jobs that need the same shape. Doing that with ad hoc get_post, repeated json_decode, and copy-pasted field lists in every layer gets brittle quickly.
+Custom post types are a natural place to keep plugin content, but field handling tends to sprawl: different code paths re-read the post, duplicate field names, and slow down the “All posts” screen. Artifact stores your type’s data as one JSON blob on the post, writes a small per-row summary so list tables stay quick, and can copy selected values into post meta when you need filters or search. Use the same load/save model from the admin, REST, or background jobs.
 
-Artifact loads and saves a single JSON document on the post, keeps admin list tables responsive with a small excerpt summary instead of decoding the full document on every row, and can project selected fields into post meta when WP_Query or search need them. You extend abstract entity and repository classes so REST controllers and services never parse posts by hand.
+## With Metabox Schema (recommended)
 
-**Works great with:** [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema) — the recommended Code Soup path. One schema drives edit-screen rendering, field sanitization, and validation on save (MetaboxSchema Validator); Abstract_Entity_Admin wires Renderer, Validator, and the WordPress save cycle for you.
+Add [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema). Put **your custom field definitions** in `metabox/schema.php` for that post type. Metabox Schema builds the edit screen and sanitizes and validates input on save; Artifact persists the document, list summaries, and any searchable meta you configure.
 
-**Without metabox-schema:** composer require codesoup/artifact is enough. Use `Abstract_Entity` and `Abstract_Entity_Repository` for JSON persistence, list snapshots, and searchable meta; implement your own metaboxes or REST save path and write post_content / post_excerpt through the entity API (or `Repository::save()`).
+## Without Metabox Schema
+
+Install Artifact alone (`composer require codesoup/artifact`). Extend the provided entity and repository bases for save, load, and list behavior; wire your own metabox, block editor fields, or REST endpoint and hand values to the entity API.
 
 ## Example layout (host plugin)
 
-Fictional **Acme Books** plugin (`acme_book` CPT); see `skills/wordpress-artifact/references/minimal-plugin-example.md` for class stubs.
+Fictional **Acme Books** plugin (`acme_book` CPT). Stubs: `skills/wordpress-artifact/references/minimal-plugin-example.md`.
 
 ```
 acme-books/
 ├── includes/book/
 │   ├── Constants.php
 │   ├── Book.php
-│   ├── Book_Admin.php          # omit when not using metabox-schema
+│   ├── Book_Admin.php          # edit screen wiring; only with Metabox Schema
 │   ├── Book_Repository.php
-│   └── metabox/schema.php      # custom fields definition schema (single source per post type; metabox-schema consumes on recommended path)
+│   └── metabox/schema.php      # field definitions for this post type
 └── providers/Book_Service_Provider.php
 ```
 
 ## Install
 
-Core library only:
+Core library:
 
 ```bash
 composer require codesoup/artifact
 ```
 
-Recommended admin integration (typical Code Soup plugin):
+With admin forms (typical Code Soup plugin):
 
 ```bash
 composer require codesoup/artifact codesoup/metabox-schema
 ```
 
-Add the metabox-schema VCS repository if Composer cannot resolve it:
+If Composer cannot resolve metabox-schema, add its VCS repository:
 
 ```json
 {
@@ -52,43 +54,22 @@ Add the metabox-schema VCS repository if Composer cannot resolve it:
 }
 ```
 
-Optional global settings (tabs, site-wide options) use [codesoup/options](https://github.com/code-soup/options); artifact CPTs stay separate from that package.
-
-## Package surface
-
-| Type | Class / interface |
-|------|-------------------|
-| Entity | `Abstract_Entity` |
-| Admin | `Abstract_Entity_Admin` (needs `codesoup/metabox-schema`) |
-| Repository | `Abstract_Entity_Repository` |
-| Constants contract | `Entity_Constants_Interface` |
-| Hooks | `Hook_Registrar_Interface`, `Support\Simple_Hook_Registrar` |
-| Plugin context | `Plugin_Context_Interface` |
-
-### Persistence contract
-
-- **`post_content`** — canonical JSON document (`schema_version` + all metabox fields).
-- **`post_excerpt`** — JSON list snapshot from `to_list_snapshot()` (list tables, avoid decoding full content per row).
-- **`post_meta`** — scalars from `get_searchable_meta()` / `Entity_Constants_Interface::searchable_meta_map()` on save.
-
-When you use `Abstract_Entity_Admin` with metabox-schema, form validation runs via `MetaboxSchema\Validator`; domain rules always live on the concrete entity (`validate_domain()`).
+Site-wide settings tabs belong in [codesoup/options](https://github.com/code-soup/options), not in artifact post JSON.
 
 ## Agent skill
 
-The repository ships an [agentskills.io](https://agentskills.io) skill at `skills/wordpress-artifact/`:
+[agentskills.io](https://agentskills.io) skill at `skills/wordpress-artifact/`:
 
-- `SKILL.md` — when to use Artifact with metabox-schema and options.
-- `references/agent-wrap-recipe.md` — numbered workflow for wiring a custom post type.
-- `references/minimal-plugin-example.md` — fictional **book** CPT with copy-paste class stubs.
-
-Install from this repo path (until the skill also appears on [code-soup/mad-skills](https://github.com/code-soup/mad-skills)):
+- `SKILL.md` — when to use Artifact with metabox-schema and options
+- `references/agent-wrap-recipe.md` — step-by-step CPT wiring
+- `references/minimal-plugin-example.md` — fictional book CPT stubs
 
 ```bash
 skillshare install github.com/code-soup/artifact/skills/wordpress-artifact
 skillshare sync
 ```
 
-Pair with the `wordpress-oop-patterns` skill from mad-skills for entity/repository theory.
+Pair with `wordpress-oop-patterns` from [code-soup/mad-skills](https://github.com/code-soup/mad-skills).
 
 ## Development
 
